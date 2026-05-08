@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Website Tuyển Dụng</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#eef4ff;
+    display:flex;
+    justify-content:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:25px;
+}
+
+.section-title{
+    margin:25px 0 15px;
+    color:#2563eb;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:2px solid #ccc;
+    border-radius:10px;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+::placeholder{
+    color:#9ca3af;
+    font-size:13px;
+}
+
+.success{
+    border-color:green !important;
+}
+
+.error{
+    border-color:red !important;
+}
+
+.error-message{
+    color:red;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:25px;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn{
+    background:#2563eb;
+    color:white;
+}
+
+.submit-btn:hover{
+    background:#1d4ed8;
+}
+
+.reset-btn{
+    background:#e5e7eb;
+}
+
+.progress-container{
+    width:100%;
+    height:12px;
+    background:#ddd;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#2563eb;
+    transition:0.3s;
+}
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:red;
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    display:none;
+    z-index:999;
+}
+
+.success-toast{
+    background:green;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+<h1>Website Nhập Hồ Sơ Ứng Tuyển Việc Làm</h1>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<form id="recruitForm">
+
+<div class="section-title">Thông Tin Cá Nhân</div>
+
+<div class="form-group">
+    <label>Họ và tên</label>
+
+    <input 
+    type="text" 
+    id="fullname"
+    placeholder="2-30 ký tự, không chứa số hoặc ký tự đặc biệt">
+
+    <div class="error-message" id="fullnameError"></div>
+</div>
+
+<div class="form-group">
+    <label>Tuổi</label>
+
+    <input 
+    type="text" 
+    id="age"
+    placeholder="Nhập số từ 18 đến 60">
+
+    <div class="error-message" id="ageError"></div>
+</div>
+
+<div class="form-group">
+    <label>Số điện thoại</label>
+
+    <input 
+    type="text" 
+    id="phone"
+    placeholder="Nhập đúng 10 chữ số">
+
+    <div class="error-message" id="phoneError"></div>
+</div>
+
+<div class="form-group">
+    <label>Email</label>
+
+    <input 
+    type="text" 
+    id="email"
+    placeholder="Nhập đúng định dạng email">
+
+    <div class="error-message" id="emailError"></div>
+</div>
+
+<div class="form-group">
+    <label>Địa chỉ</label>
+
+    <input 
+    type="text" 
+    id="address"
+    placeholder="Từ 5-100 ký tự">
+
+    <div class="error-message" id="addressError"></div>
+</div>
+
+<div class="section-title">Thông Tin Công Việc</div>
+
+<div class="form-group">
+    <label>Vị trí ứng tuyển</label>
+
+    <input 
+    type="text" 
+    id="position"
+    placeholder="Không chứa ký tự đặc biệt">
+
+    <div class="error-message" id="positionError"></div>
+</div>
+
+<div class="form-group">
+    <label>Kinh nghiệm làm việc</label>
+
+    <textarea 
+    id="experience" 
+    rows="4"
+    placeholder="Tối thiểu 10 ký tự"></textarea>
+
+    <div class="error-message" id="experienceError"></div>
+</div>
+
+<div class="form-group">
+    <label>Kỹ năng</label>
+
+    <input 
+    type="text" 
+    id="skills"
+    placeholder="Ví dụ: Java, Python, SQL">
+
+    <div class="error-message" id="skillsError"></div>
+</div>
+
+<div class="form-group">
+    <label>Mức lương mong muốn</label>
+
+    <input 
+    type="text" 
+    id="salary"
+    placeholder="Chỉ được nhập số">
+
+    <div class="error-message" id="salaryError"></div>
+</div>
+
+<div class="buttons">
+
+    <button type="submit" class="submit-btn">
+        Gửi Hồ Sơ
+    </button>
+
+    <button type="reset" class="reset-btn">
+        Làm Mới
+    </button>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("recruitForm");
+const toast = document.getElementById("toast");
+
+const fields = [
+    "fullname",
+    "age",
+    "phone",
+    "email",
+    "address",
+    "position",
+    "experience",
+    "skills",
+    "salary"
+];
+
+function showToast(message, success = false){
+
+    toast.innerText = message;
+    toast.style.display = "block";
+
+    if(success){
+        toast.classList.add("success-toast");
+    }
+    else{
+        toast.classList.remove("success-toast");
+    }
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    },3000);
+}
+
+function setError(id, message){
+
+    document.getElementById(id).classList.add("error");
+    document.getElementById(id).classList.remove("success");
+
+    document.getElementById(id + "Error").innerText = message;
+}
+
+function setSuccess(id){
+
+    document.getElementById(id).classList.remove("error");
+    document.getElementById(id).classList.add("success");
+
+    document.getElementById(id + "Error").innerText = "";
+}
+
+function updateProgress(){
+
+    let valid = 0;
+
+    fields.forEach(id => {
+
+        if(document.getElementById(id).classList.contains("success")){
+            valid++;
+        }
+
+    });
+
+    let percent = (valid / fields.length) * 100;
+
+    document.getElementById("progressBar").style.width = percent + "%";
+}
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let isValid = true;
+
+    // FULLNAME
+    let fullname = document.getElementById("fullname").value.trim();
+
+    if(fullname === ""){
+
+        setError("fullname","Họ tên không được để trống");
+        isValid = false;
+    }
+    else if(!/^[A-Za-zÀ-ỹ\s]{2,30}$/.test(fullname)){
+
+        setError("fullname","Họ tên không hợp lệ");
+        isValid = false;
+    }
+    else{
+
+        setSuccess("fullname");
+    }
+
+    // AGE
+    // AGE
+let age = document.getElementById("age").value.trim();
+
+if(age === ""){
+
+    setError("age","Tuổi không được để trống");
+    isValid = false;
+}
+else if(isNaN(age)){
+
+    setError("age","Tuổi chỉ được nhập số");
+    isValid = false;
+}
+else if(age < 18){
+
+    setError("age","Tuổi phải lớn hơn hoặc bằng 18");
+    isValid = false;
+}
+else if(age > 60){
+
+    setError("age","Tuổi phải nhỏ hơn hoặc bằng 60");
+    isValid = false;
+}
+else{
+
+    setSuccess("age");
+}
+
+    // PHONE
+    // PHONE
+let phone = document.getElementById("phone").value.trim();
+
+if(phone === ""){
+
+    setError("phone","Số điện thoại không được để trống");
+    isValid = false;
+}
+else if(isNaN(phone)){
+
+    setError("phone","Số điện thoại chỉ được nhập số");
+    isValid = false;
+}
+else if(phone.length < 10){
+
+    setError("phone","Số điện thoại dưới 10 số");
+    isValid = false;
+}
+else if(phone.length > 10){
+
+    setError("phone","Số điện thoại vượt quá 10 số");
+    isValid = false;
+}
+else{
+
+    setSuccess("phone");
+}
+    
+
+    // EMAIL
+    let email = document.getElementById("email").value.trim();
+
+    if(email === ""){
+
+        setError("email","Email không được để trống");
+        isValid = false;
+    }
+    else if(!/^\S+@\S+\.\S+$/.test(email)){
+
+        setError("email","Email không đúng định dạng");
+        isValid = false;
+    }
+    else{
+
+        setSuccess("email");
+    }
+
+    // ADDRESS
+    let address = document.getElementById("address").value.trim();
+
+    if(address === ""){
+
+        setError("address","Địa chỉ không được để trống");
+        isValid = false;
+    }
+    else if(address.length < 5){
+
+        setError("address","Địa chỉ quá ngắn");
+        isValid = false;
+    }
+    else{
+
+        setSuccess("address");
+    }
+
+    // POSITION
+    let position = document.getElementById("position").value.trim();
+
+    if(position === ""){
+
+        setError("position","Vị trí ứng tuyển không được để trống");
+        isValid = false;
+    }
+    else if(/[@#$%^&*]/.test(position)){
+
+        setError("position","Không nhập ký tự đặc biệt");
+        isValid = false;
+    }
+    else{
+
+        setSuccess("position");
+    }
+
+    // EXPERIENCE
+    let experience = document.getElementById("experience").value.trim();
+
+    if(experience === ""){
+
+        setError("experience","Kinh nghiệm không được để trống");
+        isValid = false;
+    }
+    else if(experience.length < 10){
+
+        setError("experience","Tối thiểu 10 ký tự");
+        isValid = false;
+    }
+    else{
+
+        setSuccess("experience");
+    }
+
+    // SKILLS
+    let skills = document.getElementById("skills").value.trim();
+
+if(skills === ""){
+
+    setError("skills","Kỹ năng không được để trống");
+    isValid = false;
+}
+else if(!/^[A-Za-zÀ-ỹ0-9,\s#+.-]{2,50}$/.test(skills)){
+
+    setError("skills","Kỹ năng không hợp lệ");
+    isValid = false;
+}
+else{
+
+    setSuccess("skills");
+}
+
+    // SALARY
+    let salary = document.getElementById("salary").value.trim();
+
+    if(salary === ""){
+
+        setError("salary","Mức lương không được để trống");
+        isValid = false;
+    }
+    else if(isNaN(salary)){
+
+        setError("salary","Mức lương phải là số");
+        isValid = false;
+    }
+    else{
+
+        setSuccess("salary");
+    }
+
+    updateProgress();
+
+    if(isValid){
+
+        showToast("Gửi hồ sơ thành công!", true);
+
+        ("Ứng tuyển thành công!");
+
+    }
+    
+
+});
+
+</script>
+
+</body>
+</html>
